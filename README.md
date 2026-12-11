@@ -15,10 +15,11 @@ data/
   dataset_clean.csv            generated: cleaned data + split_ref (train/test)
   T7Vr1-B6_results.csv         generated: one row per experiment
   leakage_check.csv            generated: raw Time vs numeric Hour diagnostic
-notebooks/
+notebook/
   Results_export.ipynb         the whole study, self-contained (Run All)
 docs/
   PROJECT.md                   full documentation (methodology, results, discussion)
+  comparison.md                short comparison with pairs B1, B2, B3 and B4
 requirements.txt
 ```
 
@@ -31,7 +32,7 @@ requirements.txt
    pip install -r requirements.txt
    ```
 2. Download `Addis_Ababa_city_RTA.csv` from the figshare link and put it in `data/`.
-3. Open `notebooks/Results_export.ipynb` and **Run All** (about 5–10 minutes on 8 cores).
+3. Open `notebook/Results_export.ipynb` and **Run All** (about 5–10 minutes on 8 cores).
    The notebook rebuilds cleaning, the reference split, the pipelines and every
    experiment from the raw CSV, then rewrites `data/dataset_clean.csv` and
    `data/T7Vr1-B6_results.csv`.

@@ -2,7 +2,7 @@
 
 Complete documentation of the machine-learning mini-project.
 Everything below was produced by the executable notebook
-`notebooks/Results_export.ipynb` and stored in `data/T7Vr1-B6_results.csv`.
+`notebook/Results_export.ipynb` and stored in `data/T7Vr1-B6_results.csv`.
 
 ---
 
@@ -158,18 +158,18 @@ The default MLP already beats the constant-mean baseline by **0.054 MAE**.
 
 | `hidden_layer_sizes` | `learning_rate_init` | CV MAE | CV RMSE | CV R² | fit time (s) |
 |---|---:|---:|---:|---:|---:|
-| **(16,)** | **0.01** | **0.6701 ± 0.0206** | **0.9610** | **0.0688** | 6.37 |
-| (16,) | 0.001 | 0.6803 ± 0.0165 | 0.9632 | 0.0647 | 7.33 |
-| (16,) | 0.1 | 0.7141 ± 0.0256 | 0.9842 | 0.0232 | 6.12 |
-| (64,) | 0.001 | 0.6817 ± 0.0172 | 0.9640 | 0.0631 | 7.83 |
-| (64,) | 0.01 | 0.6764 ± 0.0304 | 0.9676 | 0.0560 | 7.95 |
-| (64,) | 0.1 | 0.7318 ± 0.0155 | 0.9957 | 0.0006 | 13.41 |
-| (64, 32) | 0.001 | 0.6864 ± 0.0192 | 0.9633 | 0.0644 | 12.82 |
-| (64, 32) | 0.01 | 0.6772 ± 0.0331 | 0.9692 | 0.0529 | 9.91 |
-| (64, 32) | 0.1 | 0.7220 ± 0.0290 | 0.9809 | 0.0297 | 10.67 |
+| **(16,)** | **0.01** | **0.6701 ± 0.0206** | **0.9610** | **0.0688** | 6.69 |
+| (16,) | 0.001 | 0.6803 ± 0.0165 | 0.9632 | 0.0647 | 7.75 |
+| (16,) | 0.1 | 0.7141 ± 0.0256 | 0.9842 | 0.0232 | 5.97 |
+| (64,) | 0.001 | 0.6817 ± 0.0172 | 0.9640 | 0.0631 | 9.37 |
+| (64,) | 0.01 | 0.6764 ± 0.0304 | 0.9676 | 0.0560 | 7.63 |
+| (64,) | 0.1 | 0.7318 ± 0.0155 | 0.9957 | 0.0006 | 9.14 |
+| (64, 32) | 0.001 | 0.6864 ± 0.0192 | 0.9633 | 0.0644 | 10.49 |
+| (64, 32) | 0.01 | 0.6772 ± 0.0331 | 0.9692 | 0.0529 | 9.29 |
+| (64, 32) | 0.1 | 0.7220 ± 0.0290 | 0.9809 | 0.0297 | 9.66 |
 
 **Best: `hidden_layer_sizes=(16,)`, `learning_rate_init=0.01` → CV MAE 0.6701, R² 0.0688.**
-Total tuning time ≈ 162 s.
+Total tuning time ≈ 151 s.
 
 What the table says:
 
@@ -214,7 +214,7 @@ Refit once on the 10,450 training rows, evaluated once on the 2,613 test rows.
 | Model | MAE | RMSE | R² | Poisson dev. | fit (s) | predict (s) |
 |---|---:|---:|---:|---:|---:|---:|
 | `DummyRegressor(mean)` | 0.7702 | 1.0601 | −0.0023 | 0.5418 | n/a | n/a |
-| **Tuned MLP `(16,)`, `lr=0.01`** | **0.6760** | **1.0169** | **0.0777** | **0.5171** | 2.45 | 0.03 |
+| **Tuned MLP `(16,)`, `lr=0.01`** | **0.6760** | **1.0169** | **0.0777** | **0.5171** | 2.04 | 0.03 |
 
 The MLP reduces MAE by **0.094 casualties** (−12 %) and Poisson deviance by **0.025**,
 but R² remains low (0.078). The test score is consistent with the CV score (0.069), so the
@@ -330,10 +330,6 @@ notebook and `data/T7Vr1-B6_results.csv` are the single source of truth.
   ranking of severe accidents.
 - **Better features.** Occupancy, speed, vehicle mass, seat belts, exact location, and a year
   column (for a true out-of-period split) would help.
-- **Comparison with other pairs.** The same data and reference split are used by the other
-  pairs of G1, each with its own assigned model (ElasticNet, KNN, SVR, Random Forest and
-  polynomial Ridge). Formal comparison is done across their exported results; on this kind
-  of tabular data, tree ensembles may capture the interactions better than a small MLP.
 
 ---
 
@@ -347,10 +343,11 @@ data/
   dataset_clean.csv            cleaned data + split_ref (train/test), written by section 3
   T7Vr1-B6_results.csv         one row per experiment (required deliverable)
   leakage_check.csv            raw Time vs numeric Hour diagnostic
-notebooks/
+notebook/
   Results_export.ipynb         the whole study, self-contained (Run All)
 docs/
   PROJECT.md                   this document
+  comparison.md                short comparison with pairs B1, B2, B3 and B4
 requirements.txt               pinned versions
 README.md                      quick start
 ```
@@ -362,7 +359,7 @@ python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 # put Addis_Ababa_city_RTA.csv in data/
-# open notebooks/Results_export.ipynb and Run All
+# open notebook/Results_export.ipynb and Run All
 ```
 
 - `FAST = True` (first code cell) is a ~2-minute smoke test; **never submit its output**.
@@ -392,10 +389,10 @@ with `experiment ∈ {baseline, tuning, scaling, split, ablation}` and `metrics`
 | 1. Exploration (EDA) | 1 |
 | 2. Cleaning and encoding | 2 and 4 |
 | 3. Reference split (before learning) | 3 |
-| 4. Scaling (with / without) | 9 |
+| 4. Scaling (with / without) | 8 |
 | 5. Baseline | 6 |
 | 6. Hyperparameter tuning | 7 |
-| 7. Final evaluation and error analysis | 8 |
+| 7. Final evaluation and error analysis | 9 |
 | 8. Splits to test (2 imposed + 1 optional + 1 extra) | 10 |
 | 9. Optional ablation | 11 |
 | 10. Comparison / export | 12–13 |
